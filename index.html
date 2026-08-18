@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Card Cá Nhân - Nguyễn Thị Kim Hạnh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="profile-header">
+            <img src="image/ava.png" alt="Avatar Nguyễn Thị Kim Hạnh" class="avatar">
+            <h1 class="name">Nguyễn Thị Kim Hạnh</h1>
+            <p class="job-title">Giám đốc Đối ngoại Cao Trà Mục Nhan</p>
+            <p class="bio">Xin chào! Rất vui được kết nối với bạn. Hãy liên hệ với mình qua các kênh bên dưới nhé.</p>
+        </div>
+
+        <div class="links-container">
+            <a href="tel:0969863488" class="link-btn phone">
+                <i class="fas fa-phone"></i> <span>Số Điện Thoại</span>
+            </a>
+            
+            <a href="mailto:kimhanhnguyen963@gmail.com" class="link-btn email">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Gmail_icon_%282026%29.svg" alt="Gmail Icon"> 
+                <span>Gmail Cá Nhân</span>
+            </a>
+            
+            <a href="https://www.facebook.com/profile.php?id=61570928261365" class="link-btn facebook" target="_blank">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook Icon"> 
+                <span>Fanpage Tuyệt Đỉnh Cao Trà</span>
+            </a>
+
+            <a href="https://www.facebook.com/kimhanh111" class="link-btn facebook" target="_blank">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook Icon"> 
+                <span>Facebook Cá Nhân</span>
+            </a>
+            
+            <a href="https://zalo.me/0969863488" class="link-btn zalo" target="_blank">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo Icon"> 
+                <span>Nhắn tin Zalo</span>
+            </a>
+
+            <a href="https://caotra.vn/" class="link-btn website" target="_blank">
+                <img src="image/logo.jpg" alt="Cao Trà Logo"> 
+                <span>Website Công Ty</span>
+            </a>
+
+            <button type="button" class="link-btn bank" id="openBankModal">
+                <i class="fas fa-university"></i> 
+                <span>Chuyển Khoản Ngân Hàng</span>
+            </button>
+        </div>
+
+        <div class="action-btn">
+            <button id="shareBtn"><i class="fas fa-share-alt"></i> Chia sẻ E-Card</button>
+        </div>
+    </div>
+
+    <div id="bankModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="closeBankModal">&times;</button>
+            
+            <h2 class="modal-title">Thông Tin Chuyển Khoản</h2>
+            
+            <div class="bank-info-card">
+                <p><strong>Chủ tài khoản:</strong> CONG TY CO PHAN THUONG MAI DICH VU NONG NGHIEP VUON TAO CO</p>
+                <p>
+                    <strong>Số tài khoản:</strong> 
+                    <span id="stkText">8640054112</span> 
+                    <i class="fas fa-copy copy-icon" id="copyStkBtn" title="Sao chép STK"></i>
+                </p>
+                <p><strong>Ngân hàng:</strong> BIDV</p>
+            </div>
+
+            <p class="modal-sub">Bấm vào App bạn đang sử dụng để mở nhanh:</p>
+            
+            <div class="bank-grid">
+                <!-- MB Bank -->
+                <button class="bank-app-btn" data-app="mb">
+                    <img src="image/mbb.png" alt="MB Bank">
+                    <span>MB Bank</span>
+                </button>
+
+                <!-- Momo -->
+                <button class="bank-app-btn" data-app="momo">
+                    <img src="image/momo.png" alt="MoMo">
+                    <span>MoMo</span>
+                </button>
+
+                <!-- Viettel Money -->
+                <button class="bank-app-btn" data-app="viettelmoney">
+                    <img src="image/vtm.png" alt="Viettel Money">
+                    <span>Viettel Money</span>
+                </button>
+
+                <!-- Vietcombank -->
+                <button class="bank-app-btn" data-app="vcb">
+                    <img src="image/vcb.png" alt="Vietcombank">
+                    <span>Vietcombank</span>
+                </button>
+
+                <!-- BIDV -->
+                <button class="bank-app-btn" data-app="bidv">
+                    <img src="image/bidv.webp" alt="BIDV">
+                    <span>BIDV</span>
+                </button>
+
+                <!-- ZaloPay -->
+                <button class="bank-app-btn" data-app="zalopay">
+                    <img src="image/zlp.png" alt="ZaloPay">
+                    <span>ZaloPay</span>
+                </button>
+
+                <!-- VietinBank -->
+                <button class="bank-app-btn" data-app="vtb">
+                    <img src="image/vtb.jpg" alt="VietinBank">
+                    <span>VietinBank</span>
+                </button>
+
+                <!-- Agribank -->
+                <button class="bank-app-btn" data-app="vba">
+                    <img src="image/agribank.png" alt="Agribank">
+                    <span>Agribank</span>
+                </button>
+
+                <!-- Techcombank -->
+                <button class="bank-app-btn" data-app="tcb">
+                    <img src="image/tcb.png" alt="Techcombank">
+                    <span>Techcombank</span>
+                </button>
+
+                <!-- TPBank -->
+                <button class="bank-app-btn" data-app="tpb">
+                    <img src="image/tpb.jpg" alt="TPBank">
+                    <span>TPBank</span>
+                </button>
+
+                <!-- VPBank -->
+                <button class="bank-app-btn" data-app="vpb">
+                    <img src="image/vpb.webp" alt="VPBank">
+                    <span>VPBank</span>
+                </button>
+
+                <!-- Ví VNPay -->
+                <button class="bank-app-btn" data-app="vnpay">
+                    <img src="https://inkythuatso.com/uploads/thumbnails/800/2021/12/vnpay-logo-inkythuatso-01-13-16-29-51.jpg" alt="Ví VNPay">
+                    <span>Ví VNPay</span>
+                </button>
+
+                <!-- ShopeePay -->
+                <button class="bank-app-btn" data-app="shopeepay">
+                    <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-ShopeePay-V.png" alt="ShopeePay">
+                    <span>ShopeePay</span>
+                </button>
+
+                <!-- ACB -->
+                <button class="bank-app-btn" data-app="acb">
+                    <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/01/Logo-ACB.png" alt="ACB">
+                    <span>ACB</span>
+                </button>
+
+                <!-- Sacombank Pay -->
+                <button class="bank-app-btn" data-app="stb">
+                    <img src="https://api.vietqr.io/img/STB.png" alt="Sacombank Pay">
+                    <span>Sacombank Pay</span>
+                </button>
+
+                <!-- Cake by VPBank -->
+                <button class="bank-app-btn" data-app="cake">
+                    <img src="https://api.vietqr.io/img/CAKE.png" alt="Cake by VPBank">
+                    <span>Cake by VPBank</span>
+                </button>
+                
+                <!-- HDBank App -->
+                <button class="bank-app-btn" data-app="hdb">
+                    <img src="https://api.vietqr.io/img/HDB.png" alt="HDBank">
+                    <span>HDBank</span>
+                </button>
+
+                <!-- VIB -->
+                <button class="bank-app-btn" data-app="vib">
+                    <img src="https://api.vietqr.io/img/VIB.png" alt="VIB">
+                    <span>VIB</span>
+                </button>
+
+                <!-- VNPT Money -->
+                <button class="bank-app-btn" data-app="vnptmoney">
+                    <img src="https://api.vietqr.io/img/VNPTMONEY.png" alt="VNPT Money">
+                    <span>VNPT Money</span>
+                </button>
+
+                <!-- MSB (MSB mBank / TNEX) -->
+                <button class="bank-app-btn" data-app="msb">
+                    <img src="https://api.vietqr.io/img/MSB.png" alt="MSB">
+                    <span>MSB</span>
+                </button>
+
+                <!-- SHB SAHA -->
+                <button class="bank-app-btn" data-app="shb">
+                    <img src="https://api.vietqr.io/img/SHB.png" alt="SHB SAHA">
+                    <span>SHB SAHA</span>
+                </button>
+
+                <!-- OCB OMNI -->
+                <button class="bank-app-btn" data-app="ocb">
+                    <img src="https://api.vietqr.io/img/OCB.png" alt="OCB OMNI">
+                    <span>OCB OMNI</span>
+                </button>
+
+                <!-- LPBank App -->
+                <button class="bank-app-btn" data-app="lpb">
+                    <img src="https://api.vietqr.io/img/LPB.png" alt="LPBank">
+                    <span>LPBank</span>
+                </button>
+
+                <!-- SeAMobile (SeABank) -->
+                <button class="bank-app-btn" data-app="seab">
+                    <img src="https://api.vietqr.io/img/SEAB.png" alt="SeAMobile">
+                    <span>SeAMobile</span>
+                </button>
+
+                <!-- Eximbank EDigi -->
+                <button class="bank-app-btn" data-app="eib">
+                    <img src="https://api.vietqr.io/img/EIB.png" alt="Eximbank EDigi">
+                    <span>Eximbank</span>
+                </button>
+
+                <!-- FE Online (FE Credit) -->
+                <button class="bank-app-btn" data-app="fecredit">
+                    <img src="https://inviva.vn/wp-content/uploads/2026/04/logo-fe-credit-vector-02.jpg" alt="FE Online">
+                    <span>FE Online</span>
+                </button>
+
+                <!-- Timo Digital Bank -->
+                <button class="bank-app-btn" data-app="timo">
+                    <img src="https://api.vietqr.io/img/TIMO.png" alt="Timo Digital Bank">
+                    <span>Timo</span>
+                </button>
+
+                <!-- Shinhan SOL Vietnam -->
+                <button class="bank-app-btn" data-app="shinhan">
+                    <img src="https://inviva.vn/wp-content/uploads/2026/04/logo-shinhan-bank-vector-03.png" alt="Shinhan SOL Vietnam">
+                    <span>Shinhan Bank</span>
+                </button>
+
+                <!-- Home Credit Vietnam -->
+                <button class="bank-app-btn" data-app="homecredit">
+                    <img src="https://play-lh.googleusercontent.com/mxJbS9Gy_ZpJkF7Uxqmkg8Ystg3iIEloj_pYXDPBHjc1L9T8m58_Mv1HTgg4vwKwWSYZg-OOXJaerQeVZ-AocA" alt="Home Credit">
+                    <span>Home Credit</span>
+                </button>
+
+                <!-- Finhay -->
+                <button class="bank-app-btn" data-app="finhay">
+                    <img src="https://cdn-new.topcv.vn/unsafe/https://static.topcv.vn/company_logos/69b90a89b66441773734537.png" alt="Finhay">
+                    <span>Finhay</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

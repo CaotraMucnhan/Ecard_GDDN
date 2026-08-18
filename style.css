@@ -1,0 +1,258 @@
+/* Reset CSS cơ bản */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Khung chính của E-Card */
+.card-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* Avatar và thông tin */
+.avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #eee;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+
+.name {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.job-title {
+    color: #0068FF;
+    font-size: 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.bio {
+    color: #666;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Các nút liên kết */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333333;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: 2px solid #f0f0f0;
+    background: #fafafa;
+    cursor: pointer;
+    width: 100%;
+}
+
+.link-btn img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.link-btn i {
+    font-size: 18px;
+}
+
+/* Hiệu ứng Hover màu sắc các nút */
+.link-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    background: #ffffff;
+}
+
+.link-btn.phone:hover { border-color: #4CAF50; color: #4CAF50; }
+.link-btn.email:hover { border-color: #EA4335; color: #EA4335; }
+.link-btn.facebook:hover { border-color: #1877F2; color: #1877F2; }
+.link-btn.zalo:hover { border-color: #0068FF; color: #0068FF; }
+.link-btn.bank:hover { border-color: #102B66; color: #102B66; }
+.link-btn.website:hover { border-color: #333333; color: #333333; }
+
+/* Nút Chia sẻ */
+.action-btn {
+    margin-top: 25px;
+}
+
+#shareBtn {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#shareBtn:hover {
+    background: #555;
+}
+
+/* ==================== STYLING POPUP MODAL ==================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 20px;
+    padding: 25px 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #888;
+}
+
+.modal-title {
+    font-size: 19px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.bank-info-card {
+    background: #f8f9fa;
+    border: 1px dashed #102B66;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.copy-icon {
+    color: #0068FF;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: transform 0.2s;
+}
+
+.copy-icon:hover {
+    transform: scale(1.2);
+}
+
+.modal-sub {
+    font-size: 12.5px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+/* Grid các Ngân hàng */
+.bank-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.bank-app-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 10px 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bank-app-btn:hover {
+    border-color: #102B66;
+    background: #f4f7ff;
+    transform: translateY(-2px);
+}
+
+.bank-app-btn img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    margin-bottom: 4px;
+}
+
+.bank-app-btn span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+}
